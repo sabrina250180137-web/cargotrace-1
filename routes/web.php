@@ -28,6 +28,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/map-data', [DashboardController::class, 'mapData'])->name('dashboard.map-data');
+    Route::get('/maps/reverse-geocode', [DashboardController::class, 'reverseGeocode'])->name('maps.reverse-geocode');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
@@ -48,9 +49,12 @@ Route::middleware('auth')->group(function () {
     // Dedicated Operations Views (Tracking, Exceptions, Carriers Directory, Reports)
     Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
     Route::get('/exceptions', [ExceptionController::class, 'index'])->name('exceptions.index');
-    Route::get('/carriers', [CarrierController::class, 'index'])->name('carriers.index');
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('/reports/export-exceptions', [ReportController::class, 'exportExceptions'])->name('reports.export-exceptions');
+
+    Route::middleware('role:admin,operator')->group(function () {
+        Route::get('/carriers', [CarrierController::class, 'index'])->name('carriers.index');
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export-exceptions', [ReportController::class, 'exportExceptions'])->name('reports.export-exceptions');
+    });
     Route::get('/shipments/{shipment}/edit', [ShipmentController::class, 'edit'])
         ->middleware('role:admin,operator')
         ->name('shipments.edit');

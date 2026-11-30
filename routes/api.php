@@ -34,10 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::patch('/exceptions/{exception}', [ExceptionController::class, 'update'])->middleware('role:admin,operator');
 
     // Carriers & Locations
-    Route::get('/carriers', [CarrierController::class, 'index']);
+    Route::get('/carriers', [CarrierController::class, 'index'])->middleware('role:admin,operator');
     Route::post('/carriers', [CarrierController::class, 'store'])->middleware('role:admin');
 
-    Route::get('/locations', [LocationController::class, 'index']);
+    Route::get('/locations', [LocationController::class, 'index'])->middleware('role:admin,operator');
     Route::post('/locations', [LocationController::class, 'store'])->middleware('role:admin');
 
     // Notifications

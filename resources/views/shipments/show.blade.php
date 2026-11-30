@@ -423,6 +423,7 @@
 
 @push('scripts')
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+@include('partials.leaflet-map-helpers')
 <script>
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
@@ -433,14 +434,23 @@
         openModal('resolve-modal');
     }
 
+    const shipmentMeta = {
+        number: @json($shipment->shipment_number),
+        status: @json($shipment->current_status),
+        isDelayed: @json((bool) $shipment->is_delayed),
+        carrier: @json($shipment->carrier?->name ?? '-'),
+        eta: @json(($shipment->estimated_arrival_at ?? $shipment->expected_arrival_at)?->format('Y-m-d H:i') ?? '-')
+    };
     const origin = {
         lat: {{ $shipment->originLocation->latitude }},
         lng: {{ $shipment->originLocation->longitude }},
+        country: @json($shipment->originLocation->country),
         name: @json($shipment->originLocation->name . ' (' . $shipment->originLocation->code . ')')
     };
     const destination = {
         lat: {{ $shipment->destinationLocation->latitude }},
         lng: {{ $shipment->destinationLocation->longitude }},
+        country: @json($shipment->destinationLocation->country),
         name: @json($shipment->destinationLocation->name . ' (' . $shipment->destinationLocation->code . ')')
     };
     @php
@@ -459,10 +469,7 @@
     const events = @json($mapEvents);
 
     const map = L.map('shipment-map').setView([origin.lat, origin.lng], 4);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
+    CargoTraceMap.addBaseLayers(map);
 
     const createDotIcon = (color) => L.divIcon({
         className: 'custom-marker',
@@ -473,22 +480,58 @@
 
     const routePoints = [[origin.lat, origin.lng]];
 
-    L.marker([origin.lat, origin.lng], { icon: createDotIcon('#10b981') })
-        .addTo(map)
-        .bindPopup(`<strong>ORIGIN</strong><br>${origin.name}`);
+    CargoTraceMap.attachGeoMarker(
+        L.marker([origin.lat, origin.lng], { icon: createDotIcon('#10b981') }).addTo(map),
+        origin.lat,
+        origin.lng,
+        {
+            roleLabel: 'ORIGIN',
+            shipmentNumber: shipmentMeta.number,
+            country: origin.country,
+            place: origin.name,
+            status: shipmentMeta.status,
+            isDelayed: shipmentMeta.isDelayed,
+            carrier: shipmentMeta.carrier,
+            eta: shipmentMeta.eta
+        }
+    );
 
     events.forEach(ev => {
         routePoints.push([ev.lat, ev.lng]);
         const color = ev.status === 'EXCEPTION_LOGGED' ? '#f59e0b' : '#2563eb';
-        L.marker([ev.lat, ev.lng], { icon: createDotIcon(color) })
-            .addTo(map)
-            .bindPopup(`<strong>${ev.status}</strong><br><small>${ev.time} UTC</small><br>${ev.location}<br><em>${ev.description}</em>`);
+        CargoTraceMap.attachGeoMarker(
+            L.marker([ev.lat, ev.lng], { icon: createDotIcon(color) }).addTo(map),
+            ev.lat,
+            ev.lng,
+            {
+                roleLabel: ev.status,
+                shipmentNumber: shipmentMeta.number,
+                place: ev.location,
+                status: shipmentMeta.status,
+                isDelayed: shipmentMeta.isDelayed,
+                carrier: shipmentMeta.carrier,
+                time: `${ev.time} UTC`,
+                description: ev.description
+            }
+        );
     });
 
     routePoints.push([destination.lat, destination.lng]);
-    L.marker([destination.lat, destination.lng], { icon: createDotIcon('#ef4444') })
-        .addTo(map)
-        .bindPopup(`<strong>DESTINATION</strong><br>${destination.name}`);
+    CargoTraceMap.attachGeoMarker(
+        L.marker([destination.lat, destination.lng], { icon: createDotIcon('#ef4444') }).addTo(map),
+        destination.lat,
+        destination.lng,
+        {
+            roleLabel: 'DESTINATION',
+            shipmentNumber: shipmentMeta.number,
+            country: destination.country,
+            place: destination.name,
+            status: shipmentMeta.status,
+            isDelayed: shipmentMeta.isDelayed,
+            carrier: shipmentMeta.carrier,
+            eta: shipmentMeta.eta
+        }
+    );
 
     L.polyline(routePoints, { color: '#4f46e5', weight: 3, dashArray: '6, 6', opacity: 0.85 }).addTo(map);
 

@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\DB;
 
 class DashboardService
 {
+    public function __construct(
+        protected ExternalApiService $externalApiService,
+    ) {}
+
     /**
      * Compute live operational KPIs and chart datasets directly from database.
      *
@@ -186,16 +190,31 @@ class DashboardService
             ->map(function (Shipment $shipment) {
                 $waypoints = $shipment->trackingEvents
                     ->filter(fn ($e) => $e->latitude !== null && $e->longitude !== null)
-                    ->map(fn ($e) => [
-                        'lat' => (float) $e->latitude,
-                        'lng' => (float) $e->longitude,
-                        'location' => $e->location_name,
-                        'status' => $e->status,
-                        'occurred_at' => $e->occurred_at?->format('Y-m-d H:i'),
-                    ])
+                    ->map(function ($e) {
+                        $lat = (float) $e->latitude;
+                        $lng = (float) $e->longitude;
+                        $geo = $this->externalApiService->getCachedReverseGeocode($lat, $lng);
+
+                        return [
+                            'lat' => $lat,
+                            'lng' => $lng,
+                            'location' => $e->location_name,
+                            'status' => $e->status,
+                            'occurred_at' => $e->occurred_at?->format('Y-m-d H:i'),
+                            'country_code' => $geo['country_code'] ?? null,
+                            'country' => $geo['country'] ?? null,
+                        ];
+                    })
                     ->values();
 
                 $latestEvent = $waypoints->last();
+                $originLat = (float) $shipment->originLocation->latitude;
+                $originLng = (float) $shipment->originLocation->longitude;
+                $originGeo = $this->externalApiService->getCachedReverseGeocode($originLat, $originLng);
+
+                $destLat = (float) $shipment->destinationLocation->latitude;
+                $destLng = (float) $shipment->destinationLocation->longitude;
+                $destGeo = $this->externalApiService->getCachedReverseGeocode($destLat, $destLng);
 
                 return [
                     'id' => $shipment->id,
@@ -207,15 +226,21 @@ class DashboardService
                     'url' => route('shipments.show', $shipment),
                     'origin' => [
                         'code' => $shipment->originLocation->code,
+                        'name' => $shipment->originLocation->name,
                         'city' => $shipment->originLocation->city,
-                        'lat' => (float) $shipment->originLocation->latitude,
-                        'lng' => (float) $shipment->originLocation->longitude,
+                        'country' => $originGeo['country'] ?? $shipment->originLocation->country,
+                        'country_code' => $originGeo['country_code'] ?? null,
+                        'lat' => $originLat,
+                        'lng' => $originLng,
                     ],
                     'destination' => [
                         'code' => $shipment->destinationLocation->code,
+                        'name' => $shipment->destinationLocation->name,
                         'city' => $shipment->destinationLocation->city,
-                        'lat' => (float) $shipment->destinationLocation->latitude,
-                        'lng' => (float) $shipment->destinationLocation->longitude,
+                        'country' => $destGeo['country'] ?? $shipment->destinationLocation->country,
+                        'country_code' => $destGeo['country_code'] ?? null,
+                        'lat' => $destLat,
+                        'lng' => $destLng,
                     ],
                     'waypoints' => $waypoints,
                     'current' => $latestEvent,
