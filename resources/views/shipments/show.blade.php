@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $shipment->shipment_number)
-@section('page-title', "Shipment {$shipment->shipment_number}")
+@section('page-title', "Pengiriman {$shipment->shipment_number}")
 
 @push('styles')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -43,11 +43,11 @@
                     <span class="font-semibold text-slate-700">{{ $shipment->originLocation->name }} ({{ $shipment->originLocation->code }})</span>
                     →
                     <span class="font-semibold text-slate-700">{{ $shipment->destinationLocation->name }} ({{ $shipment->destinationLocation->code }})</span>
-                    • Carrier: <span class="font-semibold text-slate-700">{{ $shipment->carrier->name }}</span>
-                    • Customer: <span class="font-semibold text-slate-700">{{ $shipment->customer->company_name ?? $shipment->customer->name }}</span>
+                    • Armada: <span class="font-semibold text-slate-700">{{ $shipment->carrier->name }}</span>
+                    • Pelanggan: <span class="font-semibold text-slate-700">{{ $shipment->customer->company_name ?? $shipment->customer->name }}</span>
                 </p>
                 <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 text-xs text-slate-700">
-                    <span class="font-semibold text-slate-500">Current Location:</span>
+                    <span class="font-semibold text-slate-500">Lokasi Saat Ini:</span>
                     <span class="font-mono font-semibold text-indigo-700">{{ $shipment->latestTrackingEvent?->location_name ?? $shipment->originLocation->name }}</span>
                 </div>
             </div>
@@ -55,17 +55,17 @@
             @if(auth()->user()->isAdmin() || auth()->user()->isOperator())
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="openModal('tracking-modal')" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
-                        + Add Tracking Event
+                        + Tambah Kejadian Pelacakan
                     </button>
                     <button type="button" onclick="openModal('exception-modal')" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm transition">
-                        ! Report Exception
+                        ! Laporkan Kendala
                     </button>
                     <a href="{{ route('shipments.edit', $shipment) }}" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-                        Edit ETA / Info
+                        Ubah ETA / Info
                     </a>
                     @if(auth()->user()->isAdmin())
                         <button type="button" onclick="openModal('override-modal')" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                            Admin Override
+                            Override Admin
                         </button>
                     @endif
                 </div>
@@ -106,22 +106,22 @@
                 <!-- ETA & Delay Card -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Deterministic ETA & Delay Rule</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Aturan ETA & Keterlambatan</h3>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold {{ $shipment->is_delayed ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800' }}">
                             {{ $shipment->delay_severity }}
                         </span>
                     </div>
                     <div class="space-y-2 text-xs">
                         <div class="flex justify-between">
-                            <span class="text-slate-500">Expected Arrival (SLA):</span>
+                            <span class="text-slate-500">Perkiraan Tiba (SLA):</span>
                             <span class="font-mono font-semibold text-slate-800">{{ $shipment->expected_arrival_at->format('Y-m-d H:i') }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-slate-500">Estimated Arrival (ETA):</span>
+                            <span class="text-slate-500">Estimasi Tiba (ETA):</span>
                             <span class="font-mono font-semibold text-slate-800">{{ $shipment->estimated_arrival_at->format('Y-m-d H:i') }}</span>
                         </div>
                         <div class="pt-2 border-t border-slate-100 text-slate-600 leading-relaxed">
-                            {{ $shipment->delay_reason ?? 'On schedule.' }}
+                            {{ $shipment->delay_reason ?? 'Sesuai jadwal.' }}
                         </div>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
                 <!-- Live Operational Weather Context (Open-Meteo) -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Operational Weather Context</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Konteks Cuaca Operasional</h3>
                         <span class="text-[10px] font-mono text-slate-400">Open-Meteo</span>
                     </div>
                     @if($weather['available'] ?? false)
@@ -138,7 +138,7 @@
                             <div class="text-2xl font-extrabold text-slate-900">{{ $weather['temperature_c'] }}°C</div>
                             <div class="text-xs text-slate-600">
                                 <div class="font-semibold">{{ $weather['condition'] }}</div>
-                                <div class="font-mono">Wind: {{ $weather['wind_speed_kmh'] }} km/h</div>
+                                <div class="font-mono">Angin: {{ $weather['wind_speed_kmh'] }} km/jam</div>
                             </div>
                         </div>
                         <p class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-400 italic">
@@ -147,7 +147,7 @@
                     @else
                         <div class="py-4">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">
-                                {{ $weather['message'] ?? 'Weather data temporarily unavailable' }}
+                                {{ $weather['message'] ?? 'Data cuaca sementara tidak tersedia' }}
                             </span>
                         </div>
                     @endif
@@ -157,17 +157,17 @@
             <!-- Cargo Items -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Cargo Manifest ({{ $shipment->items->count() }} items)</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Manifes Kargo ({{ $shipment->items->count() }} barang)</h3>
                     <span class="font-mono text-xs text-slate-500">{{ number_format($shipment->total_weight_kg, 1) }} kg • {{ number_format($shipment->total_volume_cbm, 2) }} CBM</span>
                 </div>
                 <table class="w-full text-left text-xs">
                     <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
                         <tr>
                             <th class="px-5 py-2.5">SKU</th>
-                            <th class="px-5 py-2.5">Description</th>
-                            <th class="px-5 py-2.5">HS Code</th>
-                            <th class="px-5 py-2.5 text-right">Qty</th>
-                            <th class="px-5 py-2.5 text-right">Weight (kg)</th>
+                            <th class="px-5 py-2.5">Deskripsi</th>
+                            <th class="px-5 py-2.5">Kode HS</th>
+                            <th class="px-5 py-2.5 text-right">Jml</th>
+                            <th class="px-5 py-2.5 text-right">Berat (kg)</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -180,7 +180,7 @@
                                 <td class="px-5 py-2.5 text-right font-mono">{{ number_format($item->weight_kg, 1) }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="5" class="px-5 py-4 text-center text-slate-400">No itemized cargo manifest recorded.</td></tr>
+                            <tr><td colspan="5" class="px-5 py-4 text-center text-slate-400">Belum ada rincian manifes kargo yang dicatat.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -189,7 +189,7 @@
             <!-- Exceptions List -->
             @if($shipment->exceptions->isNotEmpty())
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Shipment Exceptions ({{ $shipment->exceptions->count() }})</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Kendala Pengiriman ({{ $shipment->exceptions->count() }})</h3>
                     @foreach($shipment->exceptions as $ex)
                         <div class="p-4 rounded-xl border {{ $ex->status === 'RESOLVED' ? 'bg-slate-50 border-slate-200' : 'bg-rose-50/70 border-rose-200' }}">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -203,14 +203,14 @@
                                     @if((auth()->user()->isAdmin() || auth()->user()->isOperator()) && $ex->status !== 'RESOLVED')
                                         <button type="button" onclick="openResolveModal({{ $ex->id }}, '{{ $ex->status }}')"
                                                 class="px-2.5 py-1 rounded bg-slate-900 text-white text-[11px] font-semibold">
-                                            Update / Resolve
+                                            Perbarui / Selesaikan
                                         </button>
                                     @endif
                                 </div>
                             </div>
                             <p class="text-xs text-slate-600 mt-1.5">{{ $ex->description }}</p>
                             @if($ex->resolution_notes)
-                                <p class="text-xs text-emerald-700 mt-1.5 font-medium">Resolution: {{ $ex->resolution_notes }}</p>
+                                <p class="text-xs text-emerald-700 mt-1.5 font-medium">Penyelesaian: {{ $ex->resolution_notes }}</p>
                             @endif
                         </div>
                     @endforeach
@@ -219,7 +219,7 @@
 
             <!-- Vertical Chronological Tracking Timeline (Append-Only) -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-5">Chronological Tracking Timeline</h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-5">Linimasa Pelacakan Kronologis</h3>
                 <div class="relative pl-6 border-l-2 border-slate-200 space-y-6">
                     @foreach($shipment->trackingEvents as $event)
                         @php $isEx = $event->status === 'EXCEPTION_LOGGED'; @endphp
@@ -253,16 +253,16 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Live Corridor Map</h3>
-                        <p class="text-[11px] text-slate-400">Green: Origin • Blue: Checkpoints • Red: Destination</p>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Peta Koridor Langsung</h3>
+                        <p class="text-[11px] text-slate-400">Hijau: Asal • Biru: Titik Transit • Merah: Tujuan</p>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="fitRouteBounds()" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Fit Route</button>
-                        <button type="button" onclick="focusOrigin()" class="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-[11px] font-semibold text-emerald-700">Origin</button>
-                        <button type="button" onclick="focusDestination()" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-semibold text-rose-700">Dest</button>
+                        <button type="button" onclick="fitRouteBounds()" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Sesuaikan Rute</button>
+                        <button type="button" onclick="focusOrigin()" class="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-[11px] font-semibold text-emerald-700">Asal</button>
+                        <button type="button" onclick="focusDestination()" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-[11px] font-semibold text-rose-700">Tujuan</button>
                     </div>
                 </div>
-                <div id="shipment-map" class="w-full h-[460px] rounded-xl border border-slate-200"></div>
+                <div id="shipment-map" class="w-full h-72 sm:h-96 lg:h-[460px] rounded-xl border border-slate-200"></div>
             </div>
         </div>
     </div>
@@ -272,30 +272,30 @@
 <div id="tracking-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-slate-900">Record Tracking Event</h3>
+            <h3 class="text-base font-bold text-slate-900">Catat Kejadian Pelacakan</h3>
             <button type="button" onclick="closeModal('tracking-modal')" class="text-slate-400 hover:text-slate-700 text-lg">&times;</button>
         </div>
         <form method="POST" action="{{ route('shipments.tracking.store', $shipment) }}" class="space-y-4">
             @csrf
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Event Status *</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status Kejadian *</label>
                     <select name="status" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
                         @if($shipment->nextStatus())
-                            <option value="{{ $shipment->nextStatus() }}">Next: {{ $shipment->nextStatus() }}</option>
+                            <option value="{{ $shipment->nextStatus() }}">Berikutnya: {{ $shipment->nextStatus() }}</option>
                         @endif
-                        <option value="{{ $shipment->current_status }}">Checkpoint: {{ $shipment->current_status }}</option>
+                        <option value="{{ $shipment->current_status }}">Titik Transit: {{ $shipment->current_status }}</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Occurred At *</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Waktu Kejadian *</label>
                     <input type="datetime-local" name="occurred_at" value="{{ now()->format('Y-m-d\TH:i') }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Hub / Port Location</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Hub / Pelabuhan</label>
                 <select name="location_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="">-- Custom / Manual Coordinates --</option>
+                    <option value="">-- Koordinat Kustom / Manual --</option>
                     @foreach($locations as $loc)
                         <option value="{{ $loc->id }}">{{ $loc->code }} — {{ $loc->name }} ({{ $loc->city }})</option>
                     @endforeach
@@ -468,7 +468,7 @@
     @endphp
     const events = @json($mapEvents);
 
-    const map = L.map('shipment-map').setView([origin.lat, origin.lng], 4);
+    const map = L.map('shipment-map', { attributionControl: false }).setView([origin.lat, origin.lng], 4);
     CargoTraceMap.addBaseLayers(map);
 
     const createDotIcon = (color) => L.divIcon({

@@ -25,13 +25,13 @@ class ExampleTest extends TestCase
         Http::fake(['*' => Http::response(['current' => ['temperature_2m' => 28.5, 'wind_speed_10m' => 12.0, 'weather_code' => 1]], 200)]);
 
         $this->seed(DatabaseSeeder::class);
-        $admin = User::where('email', 'admin@cargotrace.test')->firstOrFail();
+        $admin = User::where('email', 'admin@gmail.com')->firstOrFail();
         $shipment = Shipment::firstOrFail();
 
-        $this->actingAs($admin)->get('/')->assertStatus(200)->assertSee('Logistics Control Tower');
+        $this->actingAs($admin)->get('/')->assertStatus(200)->assertSee('Menara Kontrol Logistik');
         $this->actingAs($admin)->get('/shipments')->assertStatus(200);
         $this->actingAs($admin)->get('/shipments/create')->assertStatus(200);
-        $this->actingAs($admin)->get("/shipments/{$shipment->id}")->assertStatus(200)->assertSee('Current Location:');
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}")->assertStatus(200)->assertSee('Lokasi Saat Ini:');
         $this->actingAs($admin)->get("/shipments/{$shipment->id}/edit")->assertStatus(200);
         $this->actingAs($admin)->get('/carriers')->assertStatus(200);
         $this->actingAs($admin)->get('/locations')->assertStatus(200);

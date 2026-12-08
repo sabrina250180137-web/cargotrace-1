@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Shipments')
-@section('page-title', 'Shipments Directory')
+@section('title', 'Pengiriman')
+@section('page-title', 'Direktori Pengiriman')
 
 @section('content')
 <div class="space-y-5">
@@ -9,15 +9,15 @@
     <form method="GET" action="{{ route('shipments.index') }}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="lg:col-span-2">
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Search (Number / SKU / Cargo)</label>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="e.g. CT-20261120 or COF-GAYO"
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Cari (Nomor / SKU / Kargo)</label>
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="contoh: CT-20261120 atau COF-GAYO"
                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
             <div>
                 <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Status</label>
                 <select name="status" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="">All Statuses</option>
+                    <option value="">Semua Status</option>
                     @foreach($statuses as $st)
                         <option value="{{ $st }}" @selected(request('status') === $st)>{{ $st }}</option>
                     @endforeach
@@ -25,9 +25,9 @@
             </div>
 
             <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Carrier</label>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Armada</label>
                 <select name="carrier_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="">All Carriers</option>
+                    <option value="">Semua Armada</option>
                     @foreach($carriers as $carrier)
                         <option value="{{ $carrier->id }}" @selected((string) request('carrier_id') === (string) $carrier->id)>{{ $carrier->code }} — {{ $carrier->name }}</option>
                     @endforeach
@@ -35,9 +35,9 @@
             </div>
 
             <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Origin</label>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Asal</label>
                 <select name="origin_location_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="">All Origins</option>
+                    <option value="">Semua Asal</option>
                     @foreach($locations as $loc)
                         <option value="{{ $loc->id }}" @selected((string) request('origin_location_id') === (string) $loc->id)>{{ $loc->code }} — {{ $loc->city }}</option>
                     @endforeach
@@ -45,9 +45,9 @@
             </div>
 
             <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Destination</label>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Tujuan</label>
                 <select name="destination_location_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                    <option value="">All Destinations</option>
+                    <option value="">Semua Tujuan</option>
                     @foreach($locations as $loc)
                         <option value="{{ $loc->id }}" @selected((string) request('destination_location_id') === (string) $loc->id)>{{ $loc->code }} — {{ $loc->city }}</option>
                     @endforeach
@@ -58,36 +58,38 @@
         <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-end justify-between gap-3">
             <div class="flex flex-wrap items-center gap-3">
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ETA From</label>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ETA Dari</label>
                     <input type="date" name="date_from" value="{{ request('date_from') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ETA To</label>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ETA Sampai</label>
                     <input type="date" name="date_to" value="{{ request('date_to') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Delay Status</label>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Status Keterlambatan</label>
                     <select name="delay_status" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                        <option value="">All</option>
-                        <option value="delayed" @selected(request('delay_status') === 'delayed')>Delayed Only</option>
-                        <option value="on_time" @selected(request('delay_status') === 'on_time')>On Schedule</option>
+                        <option value="">Semua</option>
+                        <option value="delayed" @selected(request('delay_status') === 'delayed')>Hanya Terlambat</option>
+                        <option value="on_time" @selected(request('delay_status') === 'on_time')>Sesuai Jadwal</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Sort By</label>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Urutkan</label>
                     <select name="sort" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                        <option value="created_at" @selected(request('sort') === 'created_at')>Newest</option>
-                        <option value="expected_arrival_at" @selected(request('sort') === 'expected_arrival_at')>Expected Arrival</option>
-                        <option value="delay_hours" @selected(request('sort') === 'delay_hours')>Delay Hours</option>
-                        <option value="shipment_number" @selected(request('sort') === 'shipment_number')>Shipment Number</option>
+                        <option value="created_at" @selected(request('sort') === 'created_at')>Terbaru</option>
+                        <option value="expected_arrival_at" @selected(request('sort') === 'expected_arrival_at')>Perkiraan Tiba</option>
+                        <option value="delay_hours" @selected(request('sort') === 'delay_hours')>Jam Keterlambatan</option>
+                        <option value="shipment_number" @selected(request('sort') === 'shipment_number')>Nomor Pengiriman</option>
                     </select>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
-                <a href="{{ route('shipments.export', request()->query()) }}" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">Export CSV</a>
-                <a href="{{ route('shipments.index') }}" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Reset</a>
-                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Apply Filters</button>
+                @unless(auth()->user()->isCustomer())
+                <a href="{{ route('shipments.export', request()->query()) }}" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">Ekspor CSV</a>
+                @endunless
+                <a href="{{ route('shipments.index') }}" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Atur Ulang</a>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Terapkan Filter</button>
             </div>
         </div>
     </form>
@@ -98,12 +100,12 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        <th class="px-5 py-3.5">Shipment #</th>
-                        <th class="px-5 py-3.5">Route</th>
-                        <th class="px-5 py-3.5">Carrier & Cargo</th>
+                        <th class="px-5 py-3.5">No. Pengiriman</th>
+                        <th class="px-5 py-3.5">Rute</th>
+                        <th class="px-5 py-3.5">Armada & Kargo</th>
                         <th class="px-5 py-3.5">Status</th>
-                        <th class="px-5 py-3.5">ETA & Delay</th>
-                        <th class="px-5 py-3.5 text-right">Actions</th>
+                        <th class="px-5 py-3.5">ETA & Keterlambatan</th>
+                        <th class="px-5 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-sm">
@@ -113,7 +115,9 @@
                                 <a href="{{ route('shipments.show', $shipment) }}" class="font-mono font-semibold text-indigo-600 hover:underline">
                                     {{ $shipment->shipment_number }}
                                 </a>
+                                @unless(auth()->user()->isCustomer())
                                 <div class="text-xs text-slate-500 mt-0.5">{{ $shipment->customer->company_name ?? $shipment->customer->name }}</div>
+                                @endunless
                             </td>
                             <td class="px-5 py-4">
                                 <div class="font-mono text-xs font-semibold text-slate-800">
@@ -148,18 +152,18 @@
                                         +{{ number_format($shipment->delay_hours, 1) }}h ({{ $shipment->delay_severity }})
                                     </span>
                                 @else
-                                    <span class="text-[11px] font-semibold text-emerald-600">On Schedule</span>
+                                    <span class="text-[11px] font-semibold text-emerald-600">Sesuai Jadwal</span>
                                 @endif
                             </td>
                             <td class="px-5 py-4 text-right whitespace-nowrap">
                                 <a href="{{ route('shipments.show', $shipment) }}" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
-                                    Track
+                                    Lacak
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-10 text-center text-sm text-slate-500">No shipments matched your filters.</td>
+                            <td colspan="6" class="px-5 py-10 text-center text-sm text-slate-500">Tidak ada pengiriman yang sesuai dengan filter.</td>
                         </tr>
                     @endforelse
                 </tbody>

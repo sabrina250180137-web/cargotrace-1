@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-[#F3F5F8]">
+<html lang="id" class="h-full bg-[#F3F5F8]">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CargoTrace') — Global Shipment Visibility</title>
+    <title>@yield('title', 'CargoTrace') — Visibilitas Pengiriman Global</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,76 +43,76 @@
             </div>
             <div>
                 <div class="font-extrabold tracking-tight text-white text-[15px] leading-none">CargoTrace</div>
-                <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-sky-400/90 mt-1">Freight Ops</div>
+                <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-sky-400/90 mt-1">Operasional Kargo</div>
             </div>
         </div>
 
         <nav class="flex-1 px-3 py-5 space-y-0.5 text-[13px] overflow-y-auto">
-            <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Operations</div>
+            <div class="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Operasional</div>
 
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('dashboard') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                 <svg class="w-4 h-4 {{ request()->routeIs('dashboard') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                Dashboard
+                Dasbor
             </a>
 
             <a href="{{ route('shipments.index') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('shipments.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                 <svg class="w-4 h-4 {{ request()->routeIs('shipments.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                Shipments
+                Pengiriman
             </a>
 
             <a href="{{ route('tracking.index') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('tracking.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                 <svg class="w-4 h-4 {{ request()->routeIs('tracking.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                Tracking
+                Pelacakan
             </a>
 
             <a href="{{ route('exceptions.index') }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('exceptions.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                 <svg class="w-4 h-4 {{ request()->routeIs('exceptions.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                Exceptions
+                Kendala / Eksepsi
             </a>
 
             @if(auth()->user()->isAdmin() || auth()->user()->isOperator())
                 <a href="{{ route('carriers.index') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('carriers.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('carriers.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-                    Carriers
+                    Armada / Kurir
                 </a>
 
                 <a href="{{ route('reports.index') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('reports.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('reports.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    Reports
+                    Laporan
                 </a>
             @endif
 
             @if(auth()->user()->isAdmin())
-                <div class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Administration</div>
+                <div class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Administrasi</div>
 
                 <a href="{{ route('locations.index') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('locations.*') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('locations.*') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Locations & Ports
+                    Lokasi & Pelabuhan
                 </a>
 
                 <a href="{{ route('admin.settings') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('admin.settings') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('admin.settings') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Delay & KPI Settings
+                    Pengaturan Keterlambatan & KPI
                 </a>
 
                 <a href="{{ route('admin.audit-logs') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('admin.audit-logs') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('admin.audit-logs') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    Audit Logs
+                    Log Audit
                 </a>
 
                 <a href="{{ route('admin.users') }}"
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg border-l-2 transition-all {{ request()->routeIs('admin.users') ? 'border-sky-400 bg-sky-500/10 text-white font-semibold' : 'border-transparent text-slate-400 hover:bg-slate-800/60 hover:text-slate-100' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('admin.users') ? 'text-sky-400' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    Users & Roles
+                    Pengguna & Peran
                 </a>
             @endif
         </nav>
@@ -131,7 +131,7 @@
                 @csrf
                 <button type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg border border-slate-800 text-xs font-medium text-slate-400 hover:bg-slate-800/80 hover:text-white transition">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                    Sign Out
+                    Keluar
                 </button>
             </form>
         </div>
@@ -147,7 +147,7 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
                 <div>
-                    <h1 class="text-[17px] font-bold text-slate-900 tracking-tight leading-tight">@yield('page-title', 'Control Tower')</h1>
+                    <h1 class="text-[17px] font-bold text-slate-900 tracking-tight leading-tight">@yield('page-title', 'Menara Kontrol')</h1>
                 </div>
                 <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200/70 font-mono text-[11px] font-medium text-slate-600 tabular-nums">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -160,7 +160,7 @@
                 <form method="GET" action="{{ route('shipments.index') }}" class="hidden md:block">
                     <div class="relative">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                        <input id="global-shipment-search" type="text" name="search" value="{{ request('search') }}" placeholder="Search shipment #..."
+                        <input id="global-shipment-search" type="text" name="search" value="{{ request('search') }}" placeholder="Cari no. pengiriman..."
                                class="w-56 lg:w-64 pl-9 pr-8 py-1.5 rounded-lg border border-slate-200 bg-slate-50/80 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none transition">
                         <kbd class="hidden lg:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded">/</kbd>
                     </div>
@@ -186,11 +186,11 @@
 
                     <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-slate-200 z-50 overflow-hidden">
                         <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Notifications ({{ $unreadCount }})</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Notifikasi ({{ $unreadCount }})</span>
                             @if($unreadCount > 0)
                                 <form method="POST" action="{{ route('notifications.read-all') }}">
                                     @csrf
-                                    <button type="submit" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Mark all read</button>
+                                    <button type="submit" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Tandai semua dibaca</button>
                                 </form>
                             @endif
                         </div>
@@ -204,22 +204,22 @@
                                     <p class="text-xs text-slate-600 mt-1">{{ $notif->message }}</p>
                                     <div class="mt-2 flex items-center justify-between">
                                         @if($notif->shipment_id)
-                                            <a href="{{ route('shipments.show', $notif->shipment_id) }}" class="text-[11px] font-semibold text-indigo-600 hover:underline">View Shipment →</a>
+                                            <a href="{{ route('shipments.show', $notif->shipment_id) }}" class="text-[11px] font-semibold text-indigo-600 hover:underline">Lihat Pengiriman →</a>
                                         @else
                                             <span></span>
                                         @endif
                                         <form method="POST" action="{{ route('notifications.read', $notif) }}">
                                             @csrf
-                                            <button type="submit" class="text-[11px] text-slate-500 hover:text-slate-800 font-medium">Mark as read</button>
+                                            <button type="submit" class="text-[11px] text-slate-500 hover:text-slate-800 font-medium">Tandai dibaca</button>
                                         </form>
                                     </div>
                                 </div>
                             @empty
-                                <div class="p-6 text-center text-xs text-slate-500">All caught up! No unread notifications.</div>
+                                <div class="p-6 text-center text-xs text-slate-500">Semua sudah terbaca! Tidak ada notifikasi baru.</div>
                             @endforelse
                         </div>
                         <a href="{{ route('notifications.index') }}" class="block px-4 py-2.5 text-center text-xs font-semibold text-indigo-600 bg-slate-50 border-t border-slate-100 hover:bg-slate-100">
-                            View All Notifications →
+                            Lihat Semua Notifikasi →
                         </a>
                     </div>
                 </div>
@@ -228,7 +228,7 @@
                     <a href="{{ route('shipments.create') }}"
                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F4C81] hover:bg-[#0B3B66] text-white text-xs font-semibold shadow-sm transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        New Shipment
+                        Pengiriman Baru
                     </a>
                 @endif
 
@@ -252,7 +252,7 @@
 
             @if($errors->any())
                 <div class="mb-5 px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
-                    <div class="font-semibold mb-1">Please review the following errors:</div>
+                    <div class="font-semibold mb-1">Mohon periksa kesalahan berikut:</div>
                     <ul class="list-disc list-inside space-y-0.5 text-xs">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>

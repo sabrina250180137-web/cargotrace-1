@@ -34,9 +34,9 @@ class DatabaseSeeder extends Seeder
 
         // 2. Users (Admin, Operator, Customers)
         $admin = User::updateOrCreate(
-            ['email' => 'admin@cargotrace.test'],
+            ['email' => 'admin@gmail.com'],
             [
-                'name' => 'Elena Vance',
+                'name' => 'Jennifer Azzahra',
                 'password' => Hash::make('password'),
                 'role' => User::ROLE_ADMIN,
                 'company_name' => 'CargoTrace Global HQ',
@@ -45,7 +45,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $operator = User::updateOrCreate(
-            ['email' => 'operator@cargotrace.test'],
+            ['email' => 'operator@gmail.com'],
             [
                 'name' => 'Marcus Chen',
                 'password' => Hash::make('password'),
@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $customer1 = User::updateOrCreate(
-            ['email' => 'customer@cargotrace.test'],
+            ['email' => 'customer@gmail.com'],
             [
                 'name' => 'Nadia Kusuma',
                 'password' => Hash::make('password'),
@@ -67,7 +67,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $customer2 = User::updateOrCreate(
-            ['email' => 'customer2@cargotrace.test'],
+            ['email' => 'customer2@gmail.com'],
             [
                 'name' => 'Hendrik Van Dijk',
                 'password' => Hash::make('password'),
@@ -435,7 +435,7 @@ class DatabaseSeeder extends Seeder
 
         // 9. Extended Realistic Logistics Dataset (Additional Customers, Carriers, Ports, Shipments)
         $customer3 = User::updateOrCreate(
-            ['email' => 'customer3@cargotrace.test'],
+            ['email' => 'customer3@gmail.com'],
             [
                 'name' => 'Budi Santoso',
                 'password' => Hash::make('password'),
@@ -446,7 +446,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $customer4 = User::updateOrCreate(
-            ['email' => 'customer4@cargotrace.test'],
+            ['email' => 'customer4@gmail.com'],
             [
                 'name' => 'Clara Weber',
                 'password' => Hash::make('password'),

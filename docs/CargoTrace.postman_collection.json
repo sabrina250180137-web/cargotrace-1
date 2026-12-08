@@ -25,7 +25,7 @@
             "url": "{{base_url}}/api/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"operator@cargotrace.test\",\n  \"password\": \"password\"\n}",
+              "raw": "{\n  \"email\": \"operator@gmail.com\",\n  \"password\": \"password\"\n}",
               "options": { "raw": { "language": "json" } }
             }
           }

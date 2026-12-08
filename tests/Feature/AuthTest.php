@@ -14,13 +14,13 @@ class AuthTest extends TestCase
     public function test_api_login_succeeds_with_valid_credentials(): void
     {
         User::factory()->create([
-            'email' => 'operator@cargotrace.test',
+            'email' => 'operator@gmail.com',
             'password' => Hash::make('secret123'),
             'role' => User::ROLE_OPERATOR,
         ]);
 
         $response = $this->postJson('/api/login', [
-            'email' => 'operator@cargotrace.test',
+            'email' => 'operator@gmail.com',
             'password' => 'secret123',
         ]);
 
@@ -36,12 +36,12 @@ class AuthTest extends TestCase
     public function test_api_login_fails_with_invalid_credentials(): void
     {
         User::factory()->create([
-            'email' => 'operator@cargotrace.test',
+            'email' => 'operator@gmail.com',
             'password' => Hash::make('secret123'),
         ]);
 
         $response = $this->postJson('/api/login', [
-            'email' => 'operator@cargotrace.test',
+            'email' => 'operator@gmail.com',
             'password' => 'wrong-password',
         ]);
 

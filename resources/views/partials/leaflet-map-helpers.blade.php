@@ -121,19 +121,30 @@ window.CargoTraceMap = (function () {
     }
 
     function addBaseLayers(map) {
+        const worldBounds = L.latLngBounds(L.latLng(-85, -180), L.latLng(85, 180));
+        map.setMaxBounds(worldBounds);
+        map.options.maxBoundsViscosity = 1.0;
+        map.setMinZoom(2);
+
         // Esri World Street Map renders clear English country & city labels without any API key
         const esriWorldStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
             maxZoom: 19,
+            noWrap: true,
+            bounds: worldBounds,
             attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors'
         }).addTo(map);
 
         const osmLatin = L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', {
             maxZoom: 18,
+            noWrap: true,
+            bounds: worldBounds,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         });
 
         const osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
+            noWrap: true,
+            bounds: worldBounds,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         });
 
@@ -146,6 +157,14 @@ window.CargoTraceMap = (function () {
             null,
             { position: 'topright', collapsed: true }
         ).addTo(map);
+
+        const container = map.getContainer();
+        if (typeof ResizeObserver !== 'undefined' && container) {
+            const ro = new ResizeObserver(() => map.invalidateSize({ animate: false }));
+            ro.observe(container);
+        }
+        window.addEventListener('resize', () => map.invalidateSize({ animate: false }));
+        setTimeout(() => map.invalidateSize({ animate: false }), 150);
 
         return esriWorldStreet;
     }

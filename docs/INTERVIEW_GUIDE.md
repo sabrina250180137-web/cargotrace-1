@@ -27,7 +27,7 @@ Dokumen ini merangkum poin-poin teknis utama untuk menjawab pertanyaan dosen saa
 ---
 
 ## 4. Bagaimana Cara Mengubah Delay Threshold Secara Live?
-- **Dari UI**: Login sebagai Admin (`admin@cargotrace.test`), buka menu **Delay & KPI Settings** (`/admin/settings`), ubah `delay_threshold_hours` (misal dari `12` menjadi `18` jam) atau batas `LOW`/`MEDIUM`, lalu klik **Save & Recalculate Active Shipments**.
+- **Dari UI**: Login sebagai Admin (`admin@gmail.com`), buka menu **Delay & KPI Settings** (`/admin/settings`), ubah `delay_threshold_hours` (misal dari `12` menjadi `18` jam) atau batas `LOW`/`MEDIUM`, lalu klik **Save & Recalculate Active Shipments**.
 - **Proses di Backend (`SettingController::update`)**: Menyimpan nilai baru ke tabel `system_settings`, memanggil `EtaService::recalculateAndSave()` untuk seluruh shipment aktif, dan mencatat aksi `CONFIG_UPDATED` ke tabel `audit_logs`.
 
 ---

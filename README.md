@@ -81,10 +81,12 @@ All seeded demo accounts use the password: `password`
 
 | Role | Email | Capabilities |
 | :--- | :--- | :--- |
-| **Admin** | `admin@cargotrace.test` | Full access, carriers, locations, delay thresholds, audit logs, status override |
-| **Operator** | `operator@cargotrace.test` | Create/edit shipments, record tracking events, manage & resolve exceptions |
-| **Customer 1** | `customer@cargotrace.test` | View own shipments, map, timeline, weather context, and notifications |
-| **Customer 2** | `customer2@cargotrace.test` | Isolated second customer account for authorization verification |
+| **Admin** | `admin@gmail.com` | Full access, carriers, locations, delay thresholds, audit logs, status override |
+| **Operator** | `operator@gmail.com` | Create/edit shipments, record tracking events, manage & resolve exceptions |
+| **Customer 1** | `customer@gmail.com` | View own shipments, map, timeline, weather context, and notifications |
+| **Customer 2** | `customer2@gmail.com` | Isolated second customer account for authorization verification |
+
+**Live Production URL**: https://sbrncargotraces.site.je
 
 ---
 

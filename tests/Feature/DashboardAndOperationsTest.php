@@ -119,9 +119,9 @@ class DashboardAndOperationsTest extends TestCase
             ->assertStatus(200)
             ->assertSee('CT-20261129-A001')
             ->assertSee('CT-20261129-B002')
-            ->assertSee('Delay Rate by Carrier')
-            ->assertSee('Shipment Map')
-            ->assertSee('Recent Shipments');
+            ->assertSee('Rasio Keterlambatan Kurir')
+            ->assertSee('Peta Koridor Langsung')
+            ->assertSee('Pengiriman Terbaru');
 
         $this->actingAs($data['operator'])
             ->get('/tracking')
