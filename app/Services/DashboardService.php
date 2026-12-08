@@ -166,8 +166,19 @@ class DashboardService
      */
     public function getMapShipments(User $user, string $scope = 'all')
     {
+        // Customer melihat shipment miliknya jika sudah memiliki pengiriman;
+        // jika pelanggan baru belum memiliki shipment, tampilkan koridor aktif global pada peta (tanpa tautan detail milik pelanggan lain).
+        $scopeToCustomer = false;
+        if ($user->isCustomer()) {
+            $scopeToCustomer = Shipment::query()
+                ->where('customer_id', $user->id)
+                ->whereHas('originLocation', fn ($q) => $q->whereNotNull('latitude')->whereNotNull('longitude'))
+                ->whereHas('destinationLocation', fn ($q) => $q->whereNotNull('latitude')->whereNotNull('longitude'))
+                ->exists();
+        }
+
         $query = Shipment::query()
-            ->when($user->isCustomer(), fn ($q) => $q->where('customer_id', $user->id))
+            ->when($scopeToCustomer, fn ($q) => $q->where('customer_id', $user->id))
             ->with([
                 'carrier:id,name,code',
                 'originLocation',
@@ -187,7 +198,7 @@ class DashboardService
             ->latest('updated_at')
             ->limit(16)
             ->get()
-            ->map(function (Shipment $shipment) {
+            ->map(function (Shipment $shipment) use ($user, $scopeToCustomer) {
                 $waypoints = $shipment->trackingEvents
                     ->filter(fn ($e) => $e->latitude !== null && $e->longitude !== null)
                     ->map(function ($e) {
@@ -223,7 +234,7 @@ class DashboardService
                     'status' => $shipment->current_status,
                     'is_delayed' => $shipment->is_delayed,
                     'eta' => ($shipment->estimated_arrival_at ?? $shipment->expected_arrival_at)?->format('Y-m-d H:i') ?? '-',
-                    'url' => route('shipments.show', $shipment),
+                    'url' => (! $user->isCustomer() || $scopeToCustomer) ? route('shipments.show', $shipment) : null,
                     'origin' => [
                         'code' => $shipment->originLocation->code,
                         'name' => $shipment->originLocation->name,
