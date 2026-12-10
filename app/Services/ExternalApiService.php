@@ -9,6 +9,29 @@ use Illuminate\Support\Facades\Log;
 class ExternalApiService
 {
     /**
+     * Build an HTTP client using the system CA bundle when php.ini leaves curl.cainfo unset on Windows.
+     */
+    protected function client(int $timeout = 5)
+    {
+        $pending = Http::timeout($timeout);
+
+        if (! ini_get('curl.cainfo') && ! ini_get('openssl.cafile')) {
+            foreach ([
+                'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+                'C:\\xampp\\perl\\vendor\\lib\\Mozilla\\CA\\cacert.pem',
+                'C:\\laragon\\etc\\ssl\\cacert.pem',
+            ] as $caPath) {
+                if (is_file($caPath)) {
+                    $pending = $pending->withOptions(['verify' => $caPath]);
+                    break;
+                }
+            }
+        }
+
+        return $pending;
+    }
+
+    /**
      * Fetch live operational weather context from Open-Meteo (free, no API key required).
      *
      * @return array<string, mixed>
@@ -18,7 +41,7 @@ class ExternalApiService
         $baseUrl = rtrim((string) config('services.open_meteo.base_url', 'https://api.open-meteo.com/v1'), '/');
 
         try {
-            $response = Http::timeout(5)->get("{$baseUrl}/forecast", [
+            $response = $this->client(5)->get("{$baseUrl}/forecast", [
                 'latitude' => $latitude,
                 'longitude' => $longitude,
                 'current' => 'temperature_2m,wind_speed_10m,weather_code',
@@ -72,7 +95,7 @@ class ExternalApiService
         $userAgent = (string) config('services.nominatim.user_agent', 'CargoTrace/1.0 (contact@cargotrace.local)');
 
         try {
-            $response = Http::timeout(5)
+            $response = $this->client(5)
                 ->withHeaders(['User-Agent' => $userAgent])
                 ->get("{$baseUrl}/search", [
                     'q' => $query,
@@ -122,7 +145,7 @@ class ExternalApiService
         $userAgent = (string) config('services.nominatim.user_agent', 'CargoTrace/1.0 (contact@cargotrace.local)');
 
         try {
-            $response = Http::timeout(6)
+            $response = $this->client(6)
                 ->withHeaders(['User-Agent' => $userAgent])
                 ->get("{$baseUrl}/reverse", [
                     'lat' => $latitude,
